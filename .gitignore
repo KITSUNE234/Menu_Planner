@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# User state (auto-generated; personal preferences and history)
+data/meal_history.json
+data/config.json
+data/week_request.json
+
+# Recipe screenshots (likely copyrighted from third-party recipe apps)
+png/

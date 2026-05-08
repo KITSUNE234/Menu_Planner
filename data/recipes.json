@@ -1,0 +1,1143 @@
+[
+  {
+    "id": "r001",
+    "name": "西红柿炒鸡蛋",
+    "difficulty": 1,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "西红柿",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 3,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r002",
+    "name": "青椒肉丝",
+    "difficulty": 2,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "猪里脊",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "青椒",
+        "quantity": 2,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r003",
+    "name": "红烧排骨",
+    "difficulty": 4,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "排骨",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "quantity": 5,
+        "unit": "片"
+      },
+      {
+        "name": "葱",
+        "quantity": 2,
+        "unit": "根"
+      },
+      {
+        "name": "胡萝卜",
+        "quantity": 2,
+        "unit": "根"
+      },
+      {
+        "name": "土豆",
+        "quantity": 1,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r004",
+    "name": "青椒鸡蛋拌面",
+    "difficulty": 2,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "面条",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "青椒",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "小米辣",
+        "quantity": 3,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r005",
+    "name": "猪肉白菜炖粉条",
+    "difficulty": 3,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "粉条",
+        "quantity": 1,
+        "unit": "把"
+      },
+      {
+        "name": "白菜",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "姜",
+        "quantity": 5,
+        "unit": "片"
+      },
+      {
+        "name": "蒜",
+        "quantity": 10,
+        "unit": "瓣"
+      },
+      {
+        "name": "葱",
+        "quantity": 3,
+        "unit": "根"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 3,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r006",
+    "name": "卤肉饭",
+    "difficulty": 4,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "带皮五花肉",
+        "quantity": 1000,
+        "unit": "g"
+      },
+      {
+        "name": "紫皮洋葱",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "干香菇",
+        "quantity": 14,
+        "unit": "朵"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 4,
+        "unit": "个"
+      },
+      {
+        "name": "葱",
+        "quantity": 2,
+        "unit": "根"
+      },
+      {
+        "name": "姜",
+        "quantity": 5,
+        "unit": "片"
+      }
+    ]
+  },
+  {
+    "id": "r007",
+    "name": "醋溜土豆丝",
+    "difficulty": 2,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "土豆",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "葱",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 2,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r008",
+    "name": "油闷大虾",
+    "difficulty": 3,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "虾",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "姜",
+        "quantity": 5,
+        "unit": "片"
+      },
+      {
+        "name": "蒜",
+        "quantity": 5,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r009",
+    "name": "皮蛋瘦肉粥",
+    "difficulty": 4,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "皮蛋",
+        "quantity": 3,
+        "unit": "个"
+      },
+      {
+        "name": "大米",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "猪里脊",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "姜",
+        "quantity": 3,
+        "unit": "片"
+      },
+      {
+        "name": "小油菜",
+        "quantity": 3,
+        "unit": "棵"
+      }
+    ]
+  },
+  {
+    "id": "r010",
+    "name": "擂辣椒皮蛋",
+    "difficulty": 2,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "quantity": 6,
+        "unit": "个"
+      },
+      {
+        "name": "菜椒",
+        "quantity": 3,
+        "unit": "个"
+      },
+      {
+        "name": "皮蛋",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "蒜",
+        "quantity": 2,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r011",
+    "name": "小炒鸡腿肉",
+    "difficulty": 3,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "鸡腿",
+        "quantity": 4,
+        "unit": "只"
+      },
+      {
+        "name": "线椒",
+        "quantity": 3,
+        "unit": "个"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 4,
+        "unit": "个"
+      },
+      {
+        "name": "蒜",
+        "quantity": 5,
+        "unit": "瓣"
+      },
+      {
+        "name": "姜",
+        "quantity": 5,
+        "unit": "片"
+      },
+      {
+        "name": "青蒜",
+        "quantity": 1,
+        "unit": "根"
+      }
+    ]
+  },
+  {
+    "id": "r012",
+    "name": "番茄炖牛肉",
+    "difficulty": 4,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "quantity": 800,
+        "unit": "g"
+      },
+      {
+        "name": "西红柿",
+        "quantity": 3,
+        "unit": "个"
+      },
+      {
+        "name": "洋葱",
+        "quantity": 1,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r013",
+    "name": "娃娃菜粉丝煲",
+    "difficulty": 2,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "娃娃菜",
+        "quantity": 2,
+        "unit": "棵"
+      },
+      {
+        "name": "粉丝",
+        "quantity": 1,
+        "unit": "把"
+      },
+      {
+        "name": "蒜",
+        "quantity": 5,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r014",
+    "name": "鸡蛋抱豆腐",
+    "difficulty": 2,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "嫩豆腐",
+        "quantity": 1,
+        "unit": "块"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 3,
+        "unit": "个"
+      },
+      {
+        "name": "葱",
+        "quantity": 1,
+        "unit": "根"
+      }
+    ]
+  },
+  {
+    "id": "r015",
+    "name": "炝土豆丝",
+    "difficulty": 2,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "土豆",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r016",
+    "name": "韩式豆腐汤",
+    "difficulty": 3,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "嫩豆腐",
+        "quantity": 1,
+        "unit": "块"
+      },
+      {
+        "name": "泡菜",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "蛤蜊",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 1,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r017",
+    "name": "香煎鸡胸肉",
+    "difficulty": 1,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "柠檬",
+        "quantity": 1,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r018",
+    "name": "关东煮",
+    "difficulty": 3,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "白萝卜",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 4,
+        "unit": "个"
+      },
+      {
+        "name": "魔芋",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "鱼丸",
+        "quantity": 10,
+        "unit": "个"
+      },
+      {
+        "name": "海带",
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r019",
+    "name": "乌冬面",
+    "difficulty": 2,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "乌冬面",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "葱",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "牛肉",
+        "quantity": 100,
+        "unit": "g"
+      }
+    ]
+  },
+  {
+    "id": "r020",
+    "name": "打卤面",
+    "difficulty": 3,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "面条",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "猪肉末",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "木耳",
+        "quantity": 1,
+        "unit": "把"
+      },
+      {
+        "name": "黄花菜",
+        "quantity": 1,
+        "unit": "把"
+      }
+    ]
+  },
+  {
+    "id": "r021",
+    "name": "香煎柠香巴沙鱼",
+    "difficulty": 2,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "巴沙鱼",
+        "quantity": 1,
+        "unit": "条"
+      },
+      {
+        "name": "柠檬",
+        "quantity": 1,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r022",
+    "name": "参鸡汤",
+    "difficulty": 4,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "整鸡",
+        "quantity": 1,
+        "unit": "只"
+      },
+      {
+        "name": "糯米",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "红枣",
+        "quantity": 6,
+        "unit": "个"
+      },
+      {
+        "name": "蒜",
+        "quantity": 8,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r023",
+    "name": "咖喱鸡腿",
+    "difficulty": 3,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "鸡腿肉",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "土豆",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "胡萝卜",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "洋葱",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "咖喱块",
+        "quantity": 1,
+        "unit": "盒"
+      }
+    ]
+  },
+  {
+    "id": "r024",
+    "name": "手撕包菜",
+    "difficulty": 2,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "包菜",
+        "quantity": 1,
+        "unit": "颗"
+      },
+      {
+        "name": "蒜",
+        "quantity": 5,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r025",
+    "name": "大手拉小手",
+    "difficulty": 4,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "猪蹄",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "鸡爪",
+        "quantity": 8,
+        "unit": "个"
+      },
+      {
+        "name": "葱",
+        "quantity": 2,
+        "unit": "根"
+      },
+      {
+        "name": "姜",
+        "quantity": 5,
+        "unit": "片"
+      },
+      {
+        "name": "蒜",
+        "quantity": 5,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r026",
+    "name": "香煎豆腐",
+    "difficulty": 2,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "老豆腐",
+        "quantity": 1,
+        "unit": "块"
+      },
+      {
+        "name": "葱",
+        "quantity": 1,
+        "unit": "根"
+      }
+    ]
+  },
+  {
+    "id": "r027",
+    "name": "西兰花炒虾仁",
+    "difficulty": 2,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "虾仁",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "quantity": 5,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r028",
+    "name": "青椒土豆片",
+    "difficulty": 2,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "土豆",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "青椒",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r029",
+    "name": "肉沫豆腐",
+    "difficulty": 2,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "嫩豆腐",
+        "quantity": 1,
+        "unit": "块"
+      },
+      {
+        "name": "猪肉末",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "姜",
+        "quantity": 3,
+        "unit": "片"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r030",
+    "name": "清炒青菜",
+    "difficulty": 1,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "青菜",
+        "quantity": 1,
+        "unit": "把"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r031",
+    "name": "紫菜蛋花汤",
+    "difficulty": 1,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "紫菜",
+        "quantity": 1,
+        "unit": "张"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "葱",
+        "quantity": 1,
+        "unit": "根"
+      }
+    ]
+  },
+  {
+    "id": "r032",
+    "name": "凉拌贡菜",
+    "difficulty": 1,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "贡菜",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 2,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r033",
+    "name": "韩式烤肉",
+    "difficulty": 3,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "生菜",
+        "quantity": 1,
+        "unit": "颗"
+      },
+      {
+        "name": "蒜",
+        "quantity": 5,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r034",
+    "name": "糖醋排骨",
+    "difficulty": 4,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "排骨",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "葱",
+        "quantity": 2,
+        "unit": "根"
+      },
+      {
+        "name": "姜",
+        "quantity": 5,
+        "unit": "片"
+      }
+    ]
+  },
+  {
+    "id": "r035",
+    "name": "酸辣藕丁",
+    "difficulty": 2,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "莲藕",
+        "quantity": 1,
+        "unit": "节"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 3,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r036",
+    "name": "肉沫酸豆角",
+    "difficulty": 2,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "酸豆角",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "猪肉末",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 3,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r037",
+    "name": "东北冷面",
+    "difficulty": 3,
+    "type": "荤素",
+    "ingredients": [
+      {
+        "name": "冷面",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "卤牛肉",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "黄瓜",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "鸡蛋",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "西红柿",
+        "quantity": 1,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r038",
+    "name": "凉拌海带丝",
+    "difficulty": 1,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "海带丝",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 2,
+        "unit": "个"
+      },
+      {
+        "name": "香菜",
+        "quantity": 1,
+        "unit": "把"
+      }
+    ]
+  },
+  {
+    "id": "r039",
+    "name": "腌黄瓜",
+    "difficulty": 1,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "黄瓜",
+        "quantity": 2,
+        "unit": "根"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 2,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r040",
+    "name": "白灼秋葵",
+    "difficulty": 1,
+    "type": "素菜",
+    "ingredients": [
+      {
+        "name": "秋葵",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "quantity": 3,
+        "unit": "瓣"
+      }
+    ]
+  },
+  {
+    "id": "r041",
+    "name": "酸辣柠檬虾",
+    "difficulty": 3,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "虾",
+        "quantity": 500,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "quantity": 5,
+        "unit": "瓣"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 3,
+        "unit": "个"
+      },
+      {
+        "name": "洋葱",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "黄瓜",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "香菜",
+        "quantity": 1,
+        "unit": "把"
+      },
+      {
+        "name": "柠檬",
+        "quantity": 1,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "id": "r042",
+    "name": "酸辣柠檬鸭掌",
+    "difficulty": 3,
+    "type": "荤菜",
+    "ingredients": [
+      {
+        "name": "无骨鸭掌",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "蒜",
+        "quantity": 5,
+        "unit": "瓣"
+      },
+      {
+        "name": "小米椒",
+        "quantity": 3,
+        "unit": "个"
+      },
+      {
+        "name": "洋葱",
+        "quantity": 1,
+        "unit": "个"
+      },
+      {
+        "name": "黄瓜",
+        "quantity": 1,
+        "unit": "根"
+      },
+      {
+        "name": "香菜",
+        "quantity": 1,
+        "unit": "把"
+      },
+      {
+        "name": "柠檬",
+        "quantity": 1,
+        "unit": "个"
+      }
+    ]
+  }
+]
