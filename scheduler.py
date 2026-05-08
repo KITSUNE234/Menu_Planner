@@ -156,6 +156,55 @@ def _to_meal_record(slot_plan) -> Optional[MealRecord]:
     )
 
 
+def replan_slot(
+    plan: WeekPlan,
+    day_idx: int,
+    slot: str,
+    recipes: List[Recipe],
+    history: MealHistoryRepository,
+    config: PlannerConfig,
+) -> Optional[MealSlotPlan]:
+    rng = random.Random(config.seed)
+    day = plan.days[day_idx]
+    target = date.fromisoformat(day.date)
+
+    excluded: Set[str] = set()
+    no_repeat = config.no_repeat_within_days
+    if no_repeat > 0:
+        cutoff_past = target - timedelta(days=no_repeat)
+        for entry in history.list_all():
+            d = date.fromisoformat(entry.date)
+            if cutoff_past <= d < target:
+                if entry.lunch:
+                    excluded.update(entry.lunch.recipe_ids)
+                if entry.dinner:
+                    excluded.update(entry.dinner.recipe_ids)
+        for j, other_day in enumerate(plan.days):
+            if j == day_idx:
+                continue
+            other_date = date.fromisoformat(other_day.date)
+            if abs((other_date - target).days) < no_repeat:
+                if other_day.lunch:
+                    excluded.update(other_day.lunch.recipe_ids)
+                if other_day.dinner:
+                    excluded.update(other_day.dinner.recipe_ids)
+
+    other_meal = day.dinner if slot == "lunch" else day.lunch
+    if other_meal:
+        excluded.update(other_meal.recipe_ids)
+
+    current = day.lunch if slot == "lunch" else day.dinner
+    current_ids = set(current.recipe_ids) if current else set()
+
+    candidates_strict = [r for r in recipes if r.id not in excluded and r.id not in current_ids]
+    result = _plan_meal(target, slot, candidates_strict, config, rng)
+    if result is not None:
+        return result
+
+    candidates = [r for r in recipes if r.id not in excluded]
+    return _plan_meal(target, slot, candidates, config, rng)
+
+
 def plan_to_history_entries(plan: WeekPlan) -> List[MealHistoryEntry]:
     entries = []
     for day in plan.days:
@@ -167,6 +216,47 @@ def plan_to_history_entries(plan: WeekPlan) -> List[MealHistoryEntry]:
             dinner=_to_meal_record(day.dinner),
         ))
     return entries
+
+
+def save_plan(plan: WeekPlan, path: Path) -> None:
+    data = {
+        "days": [
+            {
+                "date": d.date,
+                "weekday": d.weekday,
+                "lunch": asdict(d.lunch) if d.lunch else None,
+                "dinner": asdict(d.dinner) if d.dinner else None,
+            }
+            for d in plan.days
+        ],
+        "failures": list(plan.failures),
+        "requested_slots": [list(s) for s in plan.requested_slots],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def load_plan(path: Path) -> Optional[WeekPlan]:
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        days = [
+            DayPlan(
+                date=d["date"],
+                weekday=d["weekday"],
+                lunch=MealSlotPlan(**d["lunch"]) if d["lunch"] else None,
+                dinner=MealSlotPlan(**d["dinner"]) if d["dinner"] else None,
+            )
+            for d in data["days"]
+        ]
+        return WeekPlan(
+            days=days,
+            failures=list(data.get("failures", [])),
+            requested_slots={(s[0], s[1]) for s in data.get("requested_slots", [])},
+        )
+    except (json.JSONDecodeError, KeyError, TypeError):
+        return None
 
 
 def load_config(path: Path) -> PlannerConfig:

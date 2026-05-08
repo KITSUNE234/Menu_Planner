@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>排餐计划</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .htmx-request .spinner { display: inline-block; }
+    .spinner { display: none; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-3xl mx-auto p-3 md:p-6">
+    <h1 class="text-xl md:text-2xl font-bold mb-1">下周菜单</h1>
+    <p class="text-gray-500 text-sm mb-4">{{ start }} (周一) ~ {{ end }} (周日)</p>
+
+    <details class="bg-white rounded-lg shadow-sm p-4 mb-4">
+      <summary class="cursor-pointer font-medium text-sm select-none">⚙️ 排餐参数</summary>
+      <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+        <label class="flex items-center gap-1.5">
+          <span class="text-gray-600">工作日午≤</span>
+          <input form="planForm" type="number" name="weekday_lunch_cap" value="{{ config.weekday_lunch_cap }}" min="1" max="15" class="w-14 border rounded px-2 py-1">
+        </label>
+        <label class="flex items-center gap-1.5">
+          <span class="text-gray-600">工作日晚≤</span>
+          <input form="planForm" type="number" name="weekday_dinner_cap" value="{{ config.weekday_dinner_cap }}" min="1" max="15" class="w-14 border rounded px-2 py-1">
+        </label>
+        <label class="flex items-center gap-1.5">
+          <span class="text-gray-600">周末午≤</span>
+          <input form="planForm" type="number" name="weekend_lunch_cap" value="{{ config.weekend_lunch_cap }}" min="1" max="15" class="w-14 border rounded px-2 py-1">
+        </label>
+        <label class="flex items-center gap-1.5">
+          <span class="text-gray-600">周末晚≤</span>
+          <input form="planForm" type="number" name="weekend_dinner_cap" value="{{ config.weekend_dinner_cap }}" min="1" max="15" class="w-14 border rounded px-2 py-1">
+        </label>
+        <label class="flex items-center gap-1.5">
+          <span class="text-gray-600">每顿至多</span>
+          <input form="planForm" type="number" name="max_dishes_per_meal" value="{{ config.max_dishes_per_meal }}" min="1" max="5" class="w-14 border rounded px-2 py-1">
+          <span class="text-gray-600">道</span>
+        </label>
+        <label class="flex items-center gap-1.5">
+          <span class="text-gray-600">过去</span>
+          <input form="planForm" type="number" name="no_repeat_within_days" value="{{ config.no_repeat_within_days }}" min="0" max="14" class="w-14 border rounded px-2 py-1">
+          <span class="text-gray-600">天不重复</span>
+        </label>
+        <label class="flex items-center gap-1.5 col-span-2">
+          <input form="planForm" type="checkbox" name="require_meat" {% if config.require_meat %}checked{% endif %} class="w-4 h-4">
+          <span>必须含荤</span>
+        </label>
+      </div>
+    </details>
+
+    <form id="planForm" class="bg-white rounded-lg shadow-sm overflow-hidden mb-4">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide">
+          <tr>
+            <th class="py-2 px-3 text-left">星期</th>
+            <th class="py-2 px-3 text-left">日期</th>
+            <th class="py-2 px-3 text-center">午餐</th>
+            <th class="py-2 px-3 text-center">晚餐</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for day in days_grid %}
+          <tr class="border-t">
+            <td class="py-2.5 px-3 font-medium">{{ day.weekday_cn }}</td>
+            <td class="py-2.5 px-3 text-gray-500">{{ day.date_short }}</td>
+            <td class="py-2.5 px-3 text-center">
+              <input type="checkbox" name="lunch_{{ loop.index0 }}" {% if day.lunch_checked %}checked{% endif %} class="w-5 h-5 cursor-pointer accent-blue-500">
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <input type="checkbox" name="dinner_{{ loop.index0 }}" {% if day.dinner_checked %}checked{% endif %} class="w-5 h-5 cursor-pointer accent-blue-500">
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </form>
+
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button type="button" onclick="toggleAll(true)" class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-100">全选</button>
+      <button type="button" onclick="toggleAll(false)" class="px-3 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-100">全不选</button>
+      <button type="button"
+              hx-post="/plan"
+              hx-include="#planForm"
+              hx-target="#plan-area"
+              hx-swap="innerHTML"
+              class="px-5 py-2 bg-blue-500 text-white rounded-lg text-sm font-medium hover:bg-blue-600 active:bg-blue-700 ml-auto">
+        🍳 开始排餐 <span class="spinner">…</span>
+      </button>
+    </div>
+
+    <div id="plan-area">
+      {% if plan_view %}
+        {% include "_plan.html" %}
+      {% endif %}
+    </div>
+
+    <div id="shopping-area" class="mt-4"></div>
+    <div id="message-area" class="mt-4"></div>
+  </div>
+
+  <script>
+    function toggleAll(state) {
+      document.querySelectorAll('#planForm input[type=checkbox][name^=lunch_], #planForm input[type=checkbox][name^=dinner_]').forEach(c => c.checked = state);
+    }
+  </script>
+</body>
+</html>

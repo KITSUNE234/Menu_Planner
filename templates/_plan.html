@@ -1,0 +1,61 @@
+<div class="bg-white rounded-lg shadow-sm p-4">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b">
+    <h2 class="font-bold text-lg">
+      排餐结果
+      <span class="text-sm font-normal text-gray-500">{{ plan_view.solved }}/{{ plan_view.total }} 顿有解</span>
+    </h2>
+    <div class="flex gap-2">
+      <button hx-post="/shopping" hx-target="#shopping-area" hx-swap="innerHTML"
+              class="px-3 py-1.5 bg-emerald-500 text-white rounded-lg text-xs font-medium hover:bg-emerald-600">
+        🛒 采购清单
+      </button>
+      <button hx-post="/confirm" hx-target="#message-area" hx-swap="innerHTML"
+              class="px-3 py-1.5 bg-purple-500 text-white rounded-lg text-xs font-medium hover:bg-purple-600">
+        ✓ 确认菜单
+      </button>
+    </div>
+  </div>
+
+  <p class="text-xs text-gray-400 mb-4">
+    工作日午{{ config.weekday_lunch_cap }}/晚{{ config.weekday_dinner_cap }} ·
+    周末午{{ config.weekend_lunch_cap }}/晚{{ config.weekend_dinner_cap }} ·
+    每顿至多{{ config.max_dishes_per_meal }}道 ·
+    {{ config.no_repeat_within_days }}天不重复
+  </p>
+
+  <div class="space-y-3">
+    {% for day in plan_view.days %}
+    <div class="border-l-4 border-blue-100 pl-3">
+      <div class="text-xs text-gray-500 mb-1.5">{{ day.date }} · {{ day.weekday_cn }}</div>
+      {% for slot in day.slots %}
+      <div class="flex items-start gap-2 py-1.5 text-sm">
+        <span class="font-medium w-12 shrink-0 text-gray-700">{{ slot.label }}</span>
+        {% if not slot.requested %}
+          <span class="text-gray-400 italic">(未排)</span>
+        {% elif slot.meal is none %}
+          <span class="flex-1 text-red-500 text-xs">[无解 — 约束太紧或菜不够]</span>
+          <button hx-post="/reroll/{{ slot.day_idx }}/{{ slot.key }}"
+                  hx-target="#plan-area" hx-swap="innerHTML"
+                  class="text-xs px-2 py-0.5 border border-gray-300 rounded hover:bg-gray-100 shrink-0">🎲</button>
+        {% else %}
+          <span class="flex-1 leading-relaxed">
+            <span class="text-xs text-gray-400">[{{ slot.meal.total_difficulty }}/{{ slot.meal.difficulty_cap }}]</span>
+            {% for dish in slot.meal.dishes %}
+              <span class="inline-block">
+                {{ dish.name }}<span class="text-xs text-gray-400">({{ dish.difficulty }},{{ dish.type }})</span>
+              </span>{% if not loop.last %} <span class="text-gray-300">+</span> {% endif %}
+            {% endfor %}
+          </span>
+          <button hx-post="/reroll/{{ slot.day_idx }}/{{ slot.key }}"
+                  hx-target="#plan-area" hx-swap="innerHTML"
+                  class="text-xs px-2 py-0.5 border border-gray-300 rounded hover:bg-gray-100 shrink-0">🎲</button>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div id="shopping-area" hx-swap-oob="true" class="mt-4"></div>
+<div id="message-area" hx-swap-oob="true" class="mt-4"></div>

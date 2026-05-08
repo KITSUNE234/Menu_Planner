@@ -6,7 +6,8 @@ from tkinter import ttk
 
 from repository import MealHistoryRepository, RecipeRepository
 from scheduler import (
-    PlannerConfig, WeekPlan, load_config, plan_to_history_entries, plan_week, save_config,
+    PlannerConfig, SLOT_LABEL, WeekPlan, load_config, plan_to_history_entries, plan_week,
+    replan_slot, save_config,
 )
 from shopping import build_shopping_list, format_sources
 
@@ -65,6 +66,7 @@ class MealPlannerGUI:
         self.require_meat_var = tk.BooleanVar(value=self.config.require_meat)
 
         self.last_plan: WeekPlan | None = None
+        self._meal_buttons: list[tk.Button] = []
         self._build_ui()
 
     def _build_ui(self) -> None:
@@ -205,40 +207,86 @@ class MealPlannerGUI:
         self.last_plan = plan
         self.confirm_btn.config(state=tk.NORMAL)
         self.shopping_btn.config(state=tk.NORMAL)
-        self._write_result(self._format_plan(plan, config))
+        self._render_plan()
 
-    def _format_plan(self, plan: WeekPlan, config: PlannerConfig) -> str:
+    def _render_plan(self) -> None:
+        for btn in self._meal_buttons:
+            btn.destroy()
+        self._meal_buttons = []
+
+        self.result_text.config(state=tk.NORMAL)
+        self.result_text.delete("1.0", tk.END)
+
+        plan = self.last_plan
+        config = self.config
+        if plan is None:
+            self.result_text.insert(tk.END, "（点击\"开始排餐\"后结果显示在这里）")
+            self.result_text.config(state=tk.DISABLED)
+            return
+
         total = len(plan.requested_slots)
         solved = total - len(plan.failures)
-        lines = [
-            f"=== 排餐结果（{solved}/{total} 顿有解）===",
-            (f"配置: 工作日午{config.weekday_lunch_cap}/晚{config.weekday_dinner_cap}, "
-             f"周末午{config.weekend_lunch_cap}/晚{config.weekend_dinner_cap}, "
-             f"每顿至多{config.max_dishes_per_meal}道, "
-             f"过去{config.no_repeat_within_days}天不重复"),
-            "",
-        ]
+        self.result_text.insert(tk.END, f"=== 排餐结果（{solved}/{total} 顿有解）===\n")
+        self.result_text.insert(
+            tk.END,
+            f"配置: 工作日午{config.weekday_lunch_cap}/晚{config.weekday_dinner_cap}, "
+            f"周末午{config.weekend_lunch_cap}/晚{config.weekend_dinner_cap}, "
+            f"每顿至多{config.max_dishes_per_meal}道, "
+            f"过去{config.no_repeat_within_days}天不重复\n\n",
+        )
+
         for i, d in enumerate(plan.days):
-            lines.append(f"{d.date} {WEEKDAY_CN[i]}")
+            self.result_text.insert(tk.END, f"{d.date} {WEEKDAY_CN[i]}\n")
             for slot_key, label, meal in (
                 ("lunch", "午餐", d.lunch),
                 ("dinner", "晚餐", d.dinner),
             ):
                 if (i, slot_key) not in plan.requested_slots:
-                    lines.append(f"  {label}：(未排)")
-                elif meal is None:
-                    lines.append(f"  {label}：[无解 — 约束太紧或菜不够]")
+                    self.result_text.insert(tk.END, f"  {label}：(未排)\n")
+                    continue
+                if meal is None:
+                    self.result_text.insert(tk.END, f"  {label}：[无解 — 约束太紧或菜不够] ")
                 else:
                     names = " + ".join(
                         f"{self.lookup[rid].name}"
                         f"(难度{self.lookup[rid].difficulty},{self.lookup[rid].type})"
                         for rid in meal.recipe_ids
                     )
-                    lines.append(
-                        f"  {label}：[{meal.total_difficulty}/{meal.difficulty_cap}] {names}"
+                    self.result_text.insert(
+                        tk.END,
+                        f"  {label}：[{meal.total_difficulty}/{meal.difficulty_cap}] {names} ",
                     )
-            lines.append("")
-        return "\n".join(lines)
+                btn = tk.Button(
+                    self.result_text, text="重排",
+                    cursor="hand2", padx=4, pady=0,
+                    font=("Microsoft YaHei", 8),
+                    command=lambda i=i, s=slot_key: self._reroll(i, s),
+                )
+                self.result_text.window_create(tk.END, window=btn)
+                self._meal_buttons.append(btn)
+                self.result_text.insert(tk.END, "\n")
+            self.result_text.insert(tk.END, "\n")
+
+        self.result_text.config(state=tk.DISABLED)
+
+    def _reroll(self, day_idx: int, slot_key: str) -> None:
+        if self.last_plan is None:
+            return
+        new_meal = replan_slot(
+            self.last_plan, day_idx, slot_key,
+            self.recipes_repo.list_all(), self.history_repo, self.config,
+        )
+        day = self.last_plan.days[day_idx]
+        if slot_key == "lunch":
+            day.lunch = new_meal
+        else:
+            day.dinner = new_meal
+        label = f"{day.date} {SLOT_LABEL[slot_key]}"
+        if new_meal is None and label not in self.last_plan.failures:
+            self.last_plan.failures.append(label)
+        elif new_meal is not None and label in self.last_plan.failures:
+            self.last_plan.failures.remove(label)
+        self._render_plan()
 
     def _write_result(self, text: str) -> None:
         self.result_text.config(state=tk.NORMAL)

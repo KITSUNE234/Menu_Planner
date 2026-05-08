@@ -14,13 +14,15 @@ Deciding what to cook after a long workday is decision fatigue. Cooking should b
 - **Skippable slots**: the GUI lets you uncheck specific lunches/dinners (e.g. "we eat out on Wednesday")
 - **Shopping list generator**: aggregates ingredients across the week, merges by `(name, unit)`, with source attribution (`鸡蛋: 18个 ← 西红柿炒鸡蛋×2, 卤肉饭×2`)
 - **History writeback**: confirmed weekly plans are saved to `meal_history.json`, so next week's plan automatically avoids the same dishes
-- **Tkinter GUI** (stdlib, zero new dependencies) with persisted checkbox state and a live parameter panel
+- **Web UI** (FastAPI + Jinja2 + HTMX + Tailwind) — mobile-friendly, accessible from phone over LAN
+- **Tkinter GUI** kept as a backup desktop client (stdlib, zero extra deps)
 
 ## Tech Stack
 
 - Python 3.11+
 - [Pydantic](https://docs.pydantic.dev/) v1 for data validation
-- Tkinter (Python stdlib) for GUI
+- [FastAPI](https://fastapi.tiangolo.com/) + Jinja2 + [HTMX](https://htmx.org/) + [Tailwind CSS](https://tailwindcss.com/) (CDN) for the web UI — no node, no build step
+- Tkinter (Python stdlib) for the backup desktop GUI
 - JSON files for storage — no database
 
 JSON storage is intentional: data is small (dozens of recipes), single-user, no concurrent writes, and the files are human-editable and easy to back up via git.
@@ -33,12 +35,18 @@ Menu/
 │   ├── recipes.json          # the food library (42 recipes shipped)
 │   ├── meal_history.json     # what was actually eaten (auto-generated)
 │   ├── config.json           # planner parameters (auto-generated)
-│   └── week_request.json     # GUI checkbox state (auto-generated)
+│   ├── week_request.json     # checkbox state (auto-generated)
+│   └── last_plan.json        # most recent plan, for browser refresh (auto-generated)
+├── templates/                # Jinja2 templates for the web UI
+│   ├── index.html
+│   ├── _plan.html            # HTMX partial: plan result + reroll buttons
+│   └── _shopping.html        # HTMX partial: shopping list
 ├── models.py                 # Pydantic models: Recipe, Ingredient, MealHistoryEntry
 ├── repository.py             # CRUD + JSON persistence
-├── scheduler.py              # PlannerConfig + plan_week algorithm + config IO
+├── scheduler.py              # PlannerConfig + plan_week algorithm + plan IO
 ├── shopping.py               # ingredient aggregation across a plan
-├── gui.py                    # Tkinter UI
+├── app.py                    # FastAPI web app (recommended UI)
+├── gui.py                    # Tkinter UI (backup desktop client)
 ├── plan.py                   # CLI entry point
 ├── demo.py                   # data-layer self-test
 └── requirements.txt
@@ -56,19 +64,37 @@ pip install -r requirements.txt
 
 ## Usage
 
-### GUI (recommended)
+### Web UI (recommended)
+
+```bash
+python app.py
+```
+
+(or `uvicorn app:app --host 0.0.0.0 --port 8000`)
+
+Then open <http://localhost:8000> in your browser.
+
+**Mobile access over LAN**: with `--host 0.0.0.0`, your phone (on the same Wi-Fi) can reach the app at `http://<your-machine-LAN-IP>:8000`. Find the LAN IP with `ipconfig` (look for the `IPv4 Address` under your Wi-Fi adapter, usually `192.168.x.x`). Windows Defender Firewall may prompt the first time — allow Python on private networks.
+
+For access outside your LAN, expose the port via Cloudflare Tunnel / Tailscale / ngrok — out of scope here.
+
+Workflow:
+
+1. Expand **⚙️ 排餐参数** to tweak difficulty caps, no-repeat days, etc.
+2. Check the lunch/dinner slots you want planned
+3. **🍳 开始排餐** generates the plan; each meal has a 🎲 button to re-roll just that slot
+4. **🛒 采购清单** shows the deduplicated shopping list
+5. **✓ 确认菜单** writes the plan to `meal_history.json` so future plans avoid those dishes
+
+The current plan and parameters survive page reloads (persisted to `data/last_plan.json` etc.).
+
+### Tkinter GUI (backup)
 
 ```bash
 python gui.py
 ```
 
-1. Tweak parameters in the **排餐参数** panel at the top (difficulty caps, no-repeat days, max dishes per meal, require-meat toggle)
-2. Check or uncheck the lunch/dinner slots you want planned
-3. Click **开始排餐** to generate a plan
-4. Click **生成采购清单** to see the consolidated shopping list appended below
-5. Click **确认本周菜单** to write the plan into `meal_history.json` so the next plan avoids the same dishes
-
-The GUI persists checkbox state and parameters between runs.
+Same workflow, runs as a desktop window. Useful when you don't want a server running.
 
 ### CLI
 

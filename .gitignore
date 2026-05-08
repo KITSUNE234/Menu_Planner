@@ -24,6 +24,7 @@ desktop.ini
 data/meal_history.json
 data/config.json
 data/week_request.json
+data/last_plan.json
 
 # Recipe screenshots (likely copyrighted from third-party recipe apps)
 png/
